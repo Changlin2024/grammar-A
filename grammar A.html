@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>練習測驗: 'Be' 和 'Do/Does' 動詞 (20 題)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f7f9fc;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        h1 {
+            color: #4CAF50;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .instructions {
+            background: #e6f7ff;
+            border-left: 5px solid #007bff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .instructions ol {
+            padding-left: 20px;
+        }
+        .question-card {
+            background: #f0f4f7;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 1.15em;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .answer-options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .answer-options label:hover {
+            background-color: #e0e6eb;
+        }
+        .answer-options input[type="radio"] {
+            margin-right: 10px;
+        }
+        .rationale {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            display: none;
+        }
+        .correct {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .show-answer-btn {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+        .show-answer-btn:hover {
+            background-color: #45a049;
+        }
+        .email-input {
+            margin-bottom: 20px;
+        }
+        .email-input input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .name-input {
+            margin-bottom: 20px;
+        }
+        .name-input input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+<audio id="correctSound" src="https://www.soundjay.com/button/button-3.mp3"></audio>
+<audio id="wrongSound" src="https://www.soundjay.com/button/button-10.mp3"></audio>
+
+<div class="container">
+    <h1>練習測驗 1: 'Be' 和 'Do/Does' 動詞 (20 題)</h1>
+
+    <div class="name-input">
+        <label for="studentName">學生姓名：</label>
+        <input type="text" id="studentName" placeholder="請在此輸入你的名字">
+    </div>
+    
+    <div class="instructions">
+        <h3>如何將測驗結果寄給老師：</h3>
+        <ol>
+            <li>在上方欄位中填寫你的名字和老師的電子郵件地址。</li>
+            <li>完成所有問題，然後點擊「顯示答案」按鈕來檢查你的答案。</li>
+            <li>將整個網頁內容（從最上面到最下面）**全選**並**複製**。</li>
+            <li>打開你的電子郵件程式，貼上所有內容，然後點擊「發送」。</li>
+        </ol>
+    </div>
+
+    <div class="email-input">
+        <p>老師的電子郵件地址：</p>
+        <input type="email" id="teacherEmail" placeholder="請在此輸入老師的電子郵件">
+    </div>
+
+    <div class="question-card">
+        <p class="question-text">1. 填空：The dog _____ sleeping in its bed.</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q1" value="is"> is</label>
+            <label><input type="radio" name="q1" value="are"> are</label>
+            <label><input type="radio" name="q1" value="do"> do</label>
+            <label><input type="radio" name="q1" value="does"> does</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q1', 'is')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">2. 選擇正確的動詞：We _____ not afraid of the dark.</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q2" value="is"> is</label>
+            <label><input type="radio" name="q2" value="are"> are</label>
+            <label><input type="radio" name="q2" value="do"> do</label>
+            <label><input type="radio" name="q2" value="does"> does</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q2', 'are')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">3. 填空：I _____ like to play soccer after school.</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q3" value="do"> do</label>
+            <label><input type="radio" name="q3" value="am"> am</label>
+            <label><input type="radio" name="q3" value="is"> is</label>
+            <label><input type="radio" name="q3" value="are"> are</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q3', 'do')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">4. 哪一個句子是正確的？</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q4" value="He do not eat vegetables."> He do not eat vegetables.</label>
+            <label><input type="radio" name="q4" value="He does not eat vegetables."> He does not eat vegetables.</label>
+            <label><input type="radio" name="q4" value="He is not eat vegetables."> He is not eat vegetables.</label>
+            <label><input type="radio" name="q4" value="He are not eat vegetables."> He are not eat vegetables.</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q4', 'He does not eat vegetables.')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">5. 填空：'_____ you like to draw pictures?'</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q5" value="Is"> Is</label>
+            <label><input type="radio" name="q5" value="Do"> Do</label>
+            <label><input type="radio" name="q5" value="Are"> Are</label>
+            <label><input type="radio" name="q5" value="Does"> Does</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q5', 'Do')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">6. 選擇正確的否定形式：The cat _____ like water。</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q6" value="don't"> don't</label>
+            <label><input type="radio" name="q6" value="doesn't"> doesn't</label>
+            <label><input type="radio" name="q6" value="isn't"> isn't</label>
+            <label><input type="radio" name="q6" value="aren't"> aren't</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q6', 'doesn\'t')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">7. 填空：This box _____ heavy。</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q7" value="is"> is</label>
+            <label><input type="radio" name="q7" value="are"> are</label>
+            <label><input type="radio" name="q7" value="do"> do</label>
+            <label><input type="radio" name="q7" value="does"> does</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q7', 'is')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">8. 哪一個句子是正確的？</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q8" value="She do not sing a song."> She do not sing a song.</label>
+            <label><input type="radio" name="q8" value="She is not sing a song."> She is not sing a song.</label>
+            <label><input type="radio" name="q8" value="She does not sing a song."> She does not sing a song.</label>
+            <label><input type="radio" name="q8" value="She are not sing a song."> She are not sing a song.</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q8', 'She does not sing a song.')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">9. 填空：'_____ they happy to see us?'</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q9" value="Do"> Do</label>
+            <label><input type="radio" name="q9" value="Are"> Are</label>
+            <label><input type="radio" name="q9" value="Is"> Is</label>
+            <label><input type="radio" name="q9" value="Does"> Does</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q9', 'Are')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">10. 選擇正確的動詞：'My sister _____ not finish her homework yet.'</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q10" value="don't"> don't</label>
+            <label><input type="radio" name="q10" value="doesn't"> doesn't</label>
+            <label><input type="radio" name="q10" value="isn't"> isn't</label>
+            <label><input type="radio" name="q10" value="aren't"> aren't</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q10', 'doesn\'t')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+
+    <div class="question-card">
+        <p class="question-text">11. 填空：'I _____ very tall.'<p>
+        <div class="answer-options">
+            <label><input type="radio" name="q11" value="is"> is</label>
+            <label><input type="radio" name="q11" value="are"> are</label>
+            <label><input type="radio" name="q11" value="am"> am</label>
+            <label><input type="radio" name="q11" value="do"> do</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q11', 'am')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">12. 選擇正確的動詞：'My parents _____ not speak French.'</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q12" value="is"> is</label>
+            <label><input type="radio" name="q12" value="are"> are</label>
+            <label><input type="radio" name="q12" value="do"> do</label>
+            <label><input type="radio" name="q12" value="does"> does</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q12', 'do')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">13. 哪一個句子是正確的？</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q13" value="The flowers is beautiful."> The flowers is beautiful.</label>
+            <label><input type="radio" name="q13" value="The flowers are beautiful."> The flowers are beautiful.</label>
+            <label><input type="radio" name="q13" value="The flowers do beautiful."> The flowers do beautiful.</label>
+            <label><input type="radio" name="q13" value="The flowers does beautiful."> The flowers does beautiful.</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q13', 'The flowers are beautiful.')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">14. 填空：'He _____ a student.'<p>
+        <div class="answer-options">
+            <label><input type="radio" name="q14" value="is"> is</label>
+            <label><input type="radio" name="q14" value="are"> are</label>
+            <label><input type="radio" name="q14" value="am"> am</label>
+            <label><input type="radio" name="q14" value="do"> do</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q14', 'is')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">15. 選擇正確的問句：'_____ she have a sister?'</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q15" value="Do"> Do</label>
+            <label><input type="radio" name="q15" value="Does"> Does</label>
+            <label><input type="radio" name="q15" value="Is"> Is</label>
+            <label><input type="radio" name="q15" value="Are"> Are</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q15', 'Does')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">16. 哪一個句子是正確的？</p>
+        <div class="answer-options">
+            <label><input type="radio" name="q16" value="The baby is not talk."> The baby is not talk.</label>
+            <label><input type="radio" name="q16" value="The baby does not talk."> The baby does not talk.</label>
+            <label><input type="radio" name="q16" value="The baby do not talk."> The baby do not talk.</label>
+            <label><input type="radio" name="q16" value="The baby are not talk."> The baby are not talk.</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q16', 'The baby does not talk.')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">17. 填空：'We _____ not tired yet.'<p>
+        <div class="answer-options">
+            <label><input type="radio" name="q17" value="is"> is</label>
+            <label><input type="radio" name="q17" value="am"> am</label>
+            <label><input type="radio" name="q17" value="do"> do</label>
+            <label><input type="radio" name="q17" value="are"> are</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q17', 'are')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">18. 選擇正確的動詞：'My cat _____ chase mice.'<p>
+        <div class="answer-options">
+            <label><input type="radio" name="q18" value="do"> do</label>
+            <label><input type="radio" name="q18" value="does"> does</label>
+            <label><input type="radio" name="q18" value="is"> is</label>
+            <label><input type="radio" name="q18" value="are"> are</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q18', 'does')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">19. 填空：'I _____ my best to help you.'<p>
+        <div class="answer-options">
+            <label><input type="radio" name="q19" value="am"> am</label>
+            <label><input type="radio" name="q19" value="is"> is</label>
+            <label><input type="radio" name="q19" value="do"> do</label>
+            <label><input type="radio" name="q19" value="does"> does</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q19', 'do')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+    
+    <div class="question-card">
+        <p class="question-text">20. 選擇正確的問句：'_____ it rain often here?'<p>
+        <div class="answer-options">
+            <label><input type="radio" name="q20" value="Are"> Are</label>
+            <label><input type="radio" name="q20" value="Is"> Is</label>
+            <label><input type="radio" name="q20" value="Do"> Do</label>
+            <label><input type="radio" name="q20" value="Does"> Does</label>
+        </div>
+        <button class="show-answer-btn" onclick="showRationale(this, 'q20', 'Does')">顯示答案</button>
+        <div class="rationale"></div>
+    </div>
+</div>
+
+<script>
+    const rationales = {
+        'q1': "複數主詞 'The children' 搭配 'are' 來描述正在進行的動作。",
+        'q2': "單數主詞 'My brother' 在否定句中搭配 'does'。",
+        'q3': "主詞 'You' 總是搭配 'are' 來詢問狀態。",
+        'q4': "單數主詞 'The car' 在否定句中正確搭配 'does not'。",
+        'q5': "主詞 'I' 總是搭配 'am' 來描述狀態或感覺。",
+        'q6': "複數主詞 'they' 詢問動作時，使用助動詞 'Do'。",
+        'q7': "單數主詞 'My favorite color' 搭配 'is' 來描述它的屬性。",
+        'q8': "複數主詞 'We' 在否定句中正確搭配 'do not'。",
+        'q9': "主詞 'I' 搭配 'do' 來描述一個習慣動作。",
+        'q10': "單數主詞 'The teacher' 搭配 'is' 來描述他的狀態。",
+        'q11': "複數主詞 'My parents' 搭配 'are' 來描述他們的狀態。",
+        'q12': "單數主詞 'The sun' 在否定句中正確搭配 'does not'。",
+        'q13': "主詞 'I' 搭配助動詞 'do' 來否定動作 'want'。",
+        'q14': "單數主詞 'he' 在問句中正確搭配 'does'。",
+        'q15': "單數主詞 'This apple' 搭配 'is' 來描述它的特徵。",
+        'q16': "複數主詞 'My friends' 在否定句中正確搭配 'do not'。",
+        'q17': "複數主詞 'We' 搭配 'are' 來描述正在進行的動作。",
+        'q18': "單數主詞 'He' 正確搭配了 'is' 來描述他的職業。",
+        'q19': "單數主詞 'the cat' 搭配助動詞 'Does' 來形成問句。",
+        'q20': "單數主詞 'My cat' 正確搭配了 'is' 來描述它的狀態。"
+    };
+
+    const correctSound = document.getElementById('correctSound');
+    const wrongSound = document.getElementById('wrongSound');
+
+    function showRationale(button, questionName, correctAnswer) {
+        const parent = button.parentElement;
+        const rationaleDiv = parent.querySelector('.rationale');
+        const selectedAnswer = parent.querySelector(`input[name="${questionName}"]:checked`);
+        
+        if (selectedAnswer) {
+            const isCorrect = selectedAnswer.value === correctAnswer;
+            if (isCorrect) {
+                rationaleDiv.innerHTML = `**答對了！**<br>`;
+                rationaleDiv.className = 'rationale correct';
+                correctSound.play();
+            } else {
+                rationaleDiv.innerHTML = `**答錯了！**<br>`;
+                rationaleDiv.className = 'rationale incorrect';
+                wrongSound.play();
+            }
+            rationaleDiv.innerHTML += `<span style="font-weight: bold;">你的答案：</span> ${selectedAnswer.value}<br>`;
+        } else {
+            rationaleDiv.innerHTML = `<span style="font-weight: bold;">你沒有回答。</span><br>`;
+            rationaleDiv.className = 'rationale incorrect';
+            wrongSound.play();
+        }
+        
+        rationaleDiv.innerHTML += `<span style="font-weight: bold;">正確答案：</span> ${correctAnswer}<br>`;
+        rationaleDiv.innerHTML += `<span style="font-weight: bold;">解說：</span> ${rationales[questionName]}`;
+        
+        rationaleDiv.style.display = 'block';
+        button.style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
